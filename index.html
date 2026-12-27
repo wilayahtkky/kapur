@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Tugas Pembagian Kapur Epifani</title>
+
+  <!-- Open Graph untuk Preview WhatsApp -->
+  <meta property="og:title" content="Jadwal Tugas Pembagian Kapur Epifani" />
+  <meta property="og:description" content="Sabtu 2 Jan & Minggu 3 Jan 2027 • 4 titik pembagian kapur." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://URL_DOMAIN_ANDA/kapur.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://URL_DOMAIN_ANDA/" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 1.25rem; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+    .info-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .info-box strong { color: var(--accent); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button.success { background: var(--success); color: #052e16; }
+    button.danger { background: var(--danger); color: #fff; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Tabs Sesi Misa */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      white-space: nowrap;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .session-note {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #fde68a;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    #status {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    .add-bar {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .add-bar input, .add-bar select {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .add-bar input { flex: 1; min-width: 160px; }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .column {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 160px;
+    }
+
+    .column.closed {
+      border-color: var(--warn-border);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .count {
+      background: #0f172a;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .dropzone {
+      flex: 1;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      touch-action: manipulation;
+      font-size: 0.92rem;
+    }
+
+    .item.draggable { cursor: grab; }
+    .item.draggable:active { cursor: grabbing; }
+    .item .del-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 0.85rem;
+    }
+    .item .del-btn:hover { color: var(--danger); }
+
+    .ghost { opacity: 0.4; border: 2px dashed var(--accent); }
+
+    /* Modal Login */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .modal h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: #0f172a;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Pembagian Tugas Kapur Epifani</h1>
+        <div class="subtitle" id="modeText">Mode Lihat — Masuk admin untuk geser & simpan nama</div>
+      </div>
+      <div class="actions">
+        <button id="btnLogin" onclick="openLogin()">Login Admin</button>
+        <button id="btnSave" class="success" style="display:none;" onclick="simpanData()">Simpan Perubahan</button>
+        <button id="btnLogout" class="danger" style="display:none;" onclick="logout()">Keluar</button>
+      </div>
+    </header>
+
+    <div class="info-box">
+      <strong>Catatan Teknis:</strong> Kapur ditempatkan di <strong>kardus</strong>, nanti dibagikan dengan <strong>ditaruh di atas kursi saja</strong>. Setiap titik idealnya diisi 2 orang.
+    </div>
+
+    <div id="status">Memuat data...</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="session-note" id="sessionNote"></div>
+
+    <div class="add-bar" id="addBar">
+      <input type="text" id="inputNama" placeholder="Tambah nama petugas..." />
+      <select id="selectTitik"></select>
+      <button onclick="tambahNama()">+ Tambah Nama</button>
+    </div>
+
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- Modal Login -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h2>Password Admin</h2>
+      <input type="password" id="passwordInput" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') submitLogin()" />
+      <div class="modal-actions">
+        <button class="secondary" onclick="closeLogin()">Batal</button>
+        <button onclick="submitLogin()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GANTI dengan URL Web App GAS Anda
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbz-KZAg_LAp_pzARdqCW1Ev0_y4AJXrC51jKWiHtT3cYePV02xJejNF_kx_UZd1pLBINg/exec";
+
+    let adminPassword = "";
+    let isAdmin = false;
+    let boardData = {};
+    let activeSesi = "";
+    let sortableInstances = [];
+
+    function setStatus(msg, isError = false) {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.style.color = isError ? "#ef4444" : "#38bdf8";
+    }
+
+    async function loadData() {
+      setStatus("Memuat jadwal...");
+      try {
+        const res = await fetch(GAS_URL);
+        const json = await res.json();
+        if (json.status === "ok") {
+          boardData = json.data || {};
+          const keys = Object.keys(boardData);
+          if (!activeSesi || !boardData[activeSesi]) {
+            activeSesi = keys[0] || "";
+          }
+          renderTabs();
+          renderBoard();
+          setStatus("");
+        } else {
+          setStatus("Gagal memuat data: " + json.message, true);
+        }
+      } catch (err) {
+        setStatus("Tidak dapat terhubung ke server GAS.", true);
+      }
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      Object.keys(boardData).forEach(sesi => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (sesi === activeSesi ? " active" : "");
+        btn.textContent = sesi;
+        btn.onclick = () => {
+          if (isAdmin) syncActiveSessionFromDOM();
+          activeSesi = sesi;
+          renderTabs();
+          renderBoard();
+        };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("board");
+      const selectTitik = document.getElementById("selectTitik");
+      const noteEl = document.getElementById("sessionNote");
+
+      board.innerHTML = "";
+      selectTitik.innerHTML = "";
+      sortableInstances.forEach(s => s.destroy());
+      sortableInstances = [];
+
+      if (!activeSesi || !boardData[activeSesi]) return;
+
+      if (activeSesi.includes("06.00")) {
+        noteEl.style.display = "block";
+        noteEl.textContent = "Perhatian: Untuk Misa pukul 06.00, Grha Pemuda tidak dibuka, jadi petugas bisa membantu di titik lainnya.";
+      } else {
+        noteEl.style.display = "none";
+      }
+
+      const titikMap = boardData[activeSesi];
+      Object.keys(titikMap).forEach(titik => {
+        const opt = document.createElement("option");
+        opt.value = titik;
+        opt.textContent = titik;
+        selectTitik.appendChild(opt);
+
+        const col = document.createElement("div");
+        const isClosed = titik.toLowerCase().includes("tutup");
+        col.className = "column" + (isClosed ? " closed" : "");
+        col.dataset.titik = titik;
+
+        const listNama = titikMap[titik] || [];
+        col.innerHTML = `
+          <div class="column-header">
+            <span>${escapeHtml(titik)}</span>
+            <span class="count">${listNama.length}</span>
+          </div>
+          <div class="dropzone" data-titik="${escapeHtml(titik)}"></div>
+        `;
+
+        const dz = col.querySelector(".dropzone");
+        listNama.forEach(nama => {
+          const item = document.createElement("div");
+          item.className = "item" + (isAdmin ? " draggable" : "");
+          item.dataset.nama = nama;
+          item.innerHTML = `
+            <span>${escapeHtml(nama)}</span>
+            ${isAdmin ? `<button class="del-btn" title="Hapus" onclick="hapusNama('${escapeAttr(titik)}','${escapeAttr(nama)}')">✕</button>` : ""}
+          `;
+          dz.appendChild(item);
+        });
+
+        board.appendChild(col);
+
+        if (isAdmin) {
+          const sortable = new Sortable(dz, {
+            group: "sesi-aktif",
+            animation: 150,
+            ghostClass: "ghost",
+            onEnd: () => {
+              syncActiveSessionFromDOM();
+              updateCounts();
+              setStatus("Urutan berubah. Klik 'Simpan Perubahan' untuk menyimpan.");
+            }
+          });
+          sortableInstances.push(sortable);
+        }
+      });
+    }
+
+    function syncActiveSessionFromDOM() {
+      if (!activeSesi) return;
+      const updated = {};
+      document.querySelectorAll(".dropzone").forEach(dz => {
+        const titik = dz.dataset.titik;
+        const names = [];
+        dz.querySelectorAll(".item").forEach(item => {
+          names.push(item.dataset.nama);
+        });
+        updated[titik] = names;
+      });
+      boardData[activeSesi] = updated;
+    }
+
+    function updateCounts() {
+      document.querySelectorAll(".column").forEach(col => {
+        col.querySelector(".count").textContent = col.querySelectorAll(".item").length;
+      });
+    }
+
+    function tambahNama() {
+      const input = document.getElementById("inputNama");
+      const titik = document.getElementById("selectTitik").value;
+      const nama = input.value.trim();
+      if (!nama || !titik || !activeSesi) return;
+      syncActiveSessionFromDOM();
+      boardData[activeSesi][titik].push(nama);
+      input.value = "";
+      renderBoard();
+      setStatus("Nama ditambahkan. Klik 'Simpan Perubahan'.");
+    }
+
+    function hapusNama(titik, nama) {
+      if (!confirm(`Hapus "${nama}" dari ${titik}?`)) return;
+      syncActiveSessionFromDOM();
+      boardData[activeSesi][titik] = (boardData[activeSesi][titik] || []).filter(n => n !== nama);
+      renderBoard();
+      setStatus("Nama dihapus. Klik 'Simpan Perubahan'.");
+    }
+
+    async function simpanData() {
+      syncActiveSessionFromDOM();
+      const btn = document.getElementById("btnSave");
+      btn.disabled = true;
+      setStatus("Menyimpan ke Google Sheets...");
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            password: adminPassword,
+            data: boardData
+          })
+        });
+        const json = await res.json();
+        setStatus(json.status === "ok" ? "✅ " + json.message : "❌ " + json.message, json.status !== "ok");
+      } catch (err) {
+        setStatus("❌ Gagal menyimpan: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openLogin() {
+      document.getElementById("loginModal").style.display = "flex";
+      document.getElementById("passwordInput").focus();
+    }
+
+    function closeLogin() {
+      document.getElementById("loginModal").style.display = "none";
+      document.getElementById("passwordInput").value = "";
+    }
+
+    function submitLogin() {
+      const pwd = document.getElementById("passwordInput").value;
+      if (pwd !== "gantiganti") {
+        alert("Password salah!");
+        return;
+      }
+      adminPassword = pwd;
+      isAdmin = true;
+      closeLogin();
+      toggleAdminUI(true);
+      renderBoard();
+      setStatus("Mode Admin aktif — silakan drag & drop nama lalu klik Simpan Perubahan.");
+    }
+
+    function logout() {
+      adminPassword = "";
+      isAdmin = false;
+      toggleAdminUI(false);
+      loadData();
+    }
+
+    function toggleAdminUI(active) {
+      document.getElementById("btnLogin").style.display = active ? "none" : "inline-block";
+      document.getElementById("btnSave").style.display = active ? "inline-block" : "none";
+      document.getElementById("btnLogout").style.display = active ? "inline-block" : "none";
+      document.getElementById("addBar").style.display = active ? "flex" : "none";
+      document.getElementById("modeText").textContent = active
+        ? "Mode Admin — Drag & drop nama antar titik, lalu klik Simpan Perubahan"
+        : "Mode Lihat — Masuk admin untuk geser & simpan nama";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
