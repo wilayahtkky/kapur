@@ -7,7 +7,7 @@
 
   <!-- Open Graph untuk Preview WhatsApp -->
   <meta property="og:title" content="Jadwal Tugas Pembagian Kapur Epifani" />
-  <meta property="og:description" content="Sabtu 2 Jan & Minggu 3 Jan 2027 • 4 titik pembagian kapur." />
+  <meta property="og:description" content="Sabtu 2 Jan & Minggu 3 Jan 2027 • Pembagian kapur di 4 titik tugas." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://URL_DOMAIN_ANDA/kapur.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -19,343 +19,627 @@
 
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --warn-border: #f59e0b;
-      --success: #22c55e;
-      --danger: #ef4444;
+      --bg-primary: #f4f8f5;
+      --bg-card: #ffffff;
+      --border-color: #d1dfd5;
+      --border-strong: #a4c0ad;
+      --green-primary: #1b5327;
+      --green-hover: #133c1c;
+      --green-soft: #eaf3ed;
+      --text-main: #142217;
+      --text-muted: #526356;
+      --text-red: #b91c1c;
+      --warn-bg: #fffbf0;
+      --warn-border: #d97706;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --shadow-soft: 0 1px 6px rgba(27, 83, 39, 0.05);
+      --radius: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 14px;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.45;
+      padding: 12px;
     }
 
-    .container { max-width: 1100px; margin: 0 auto; }
+    .app-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
 
-    header {
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--green-primary);
+      line-height: 1.25;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Admin Banner */
+    .admin-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--green-soft);
+      border: 1px solid var(--border-strong);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: 1.25rem; }
-    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
-
-    .info-box {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    .info-box strong { color: var(--accent); }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    button {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+      color: var(--green-primary);
     }
-    button.secondary { background: #334155; color: var(--text); }
-    button.success { background: var(--success); color: #052e16; }
-    button.danger { background: var(--danger); color: #fff; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Tabs Sesi Misa */
-    .tabs {
+    .admin-banner-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Info Box */
+    .info-box {
+      background-color: #fef9ec;
+      border: 1px solid #e0d0b0;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #634415;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      color: #784800;
+    }
+
+    /* Filter Card */
+    .filter-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-primary);
+      margin-bottom: 4px;
+    }
+
+    .filter-row {
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--card-border);
-      white-space: nowrap;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      border-radius: 8px;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
+      align-items: center;
     }
 
+    .filter-select-wrap {
+      flex: 1;
+    }
+
+    .filter-group select {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .filter-group select:focus {
+      border-color: var(--green-primary);
+    }
+
+    /* Tombol */
+    .btn-primary, .btn-secondary, .btn-success, .btn-logout {
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--green-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background-color: var(--green-hover); }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover { background-color: #166534; }
+
+    .btn-secondary, .btn-logout {
+      background-color: #f3f6f4;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover, .btn-logout:hover {
+      background-color: #e5ede7;
+      border-color: var(--green-primary);
+    }
+
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Bar Tambah Nama (Khusus Admin) */
+    .add-bar {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .add-bar input, .add-bar select {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      min-height: 38px;
+    }
+    .add-bar input { flex: 1; min-width: 150px; }
+
+    /* Peringatan Sesi 06.00 */
     .session-note {
       display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: #fde68a;
-      padding: 9px 12px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       margin-bottom: 12px;
     }
 
     #status {
-      font-size: 0.88rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-      min-height: 18px;
+      font-size: 0.82rem;
+      color: var(--green-primary);
+      margin-bottom: 8px;
+      min-height: 16px;
     }
 
-    .add-bar {
-      display: none;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .add-bar input, .add-bar select {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-    .add-bar input { flex: 1; min-width: 160px; }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
+    /* Tabel / Baris per Titik Tugas */
+    .sesi-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
     }
 
-    .column {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      min-height: 160px;
+    .sesi-header {
+      background: var(--green-soft);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 14px;
     }
 
-    .column.closed {
-      border-color: var(--warn-border);
-      background: rgba(30, 41, 59, 0.85);
-    }
-
-    .column-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-weight: 700;
+    .sesi-header h2 {
       font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-primary);
     }
 
-    .count {
-      background: #0f172a;
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .titik-row {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf3ef;
+      gap: 12px;
+      min-height: 52px;
+    }
+
+    .titik-row:last-child {
+      border-bottom: none;
+    }
+
+    .titik-row.closed {
+      background-color: #fffbeb;
+    }
+
+    .titik-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #2b4533;
+      width: 180px;
       flex-shrink: 0;
     }
 
-    .dropzone {
-      flex: 1;
-      min-height: 90px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .closed .titik-label {
+      color: #92400e;
     }
 
-    .item {
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      padding: 10px 12px;
-      border-radius: 8px;
+    /* Nama Petugas Kotak Kecil */
+    .names-list {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
       align-items: center;
+      min-height: 34px;
+    }
+
+    .petugas-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.84rem;
+      color: #142217;
       user-select: none;
       touch-action: manipulation;
-      font-size: 0.92rem;
     }
 
-    .item.draggable { cursor: grab; }
-    .item.draggable:active { cursor: grabbing; }
-    .item .del-btn {
+    .petugas-chip.draggable {
+      cursor: grab;
+      background-color: #fbfdfb;
+      border-color: var(--green-primary);
+    }
+    .petugas-chip.draggable:active { cursor: grabbing; }
+
+    .ghost {
+      opacity: 0.4;
+      border: 2px dashed var(--green-primary);
+    }
+
+    .btn-chip-icon {
+      background: var(--green-soft);
+      color: var(--green-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .btn-chip-icon:hover {
+      background: var(--green-primary);
+      color: #ffffff;
+    }
+    .btn-chip-del {
       background: transparent;
-      color: var(--muted);
-      padding: 2px 6px;
-      font-size: 0.85rem;
+      color: var(--text-muted);
+      border: none;
+      padding: 1px 3px;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
-    .item .del-btn:hover { color: var(--danger); }
+    .btn-chip-del:hover { color: var(--text-red); }
 
-    .ghost { opacity: 0.4; border: 2px dashed var(--accent); }
+    /* Loading & Empty */
+    .loading-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid var(--border-color);
+      border-top-color: var(--green-primary);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Modal Login */
-    .modal-backdrop {
+    /* Footer */
+    .page-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-admin-link {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .btn-admin-link:hover {
+      color: var(--green-primary);
+      border-color: var(--green-primary);
+    }
+
+    /* Modals */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none;
+      background: rgba(20, 34, 23, 0.5);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 999;
+      z-index: 1000;
     }
-    .modal {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 20px;
+    .modal-card {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(20, 34, 23, 0.15);
     }
-    .modal h2 { font-size: 1.05rem; margin-bottom: 10px; }
-    .modal input {
+    .modal-card h2 {
+      font-size: 1rem;
+      color: var(--green-primary);
+      margin-bottom: 6px;
+    }
+    .modal-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .modal-card input[type="password"],
+    .modal-card input[type="text"] {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-      background: #0f172a;
-      color: var(--text);
-      margin-bottom: 12px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 16px;
+      margin-bottom: 10px;
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-card input:focus {
+      outline: none;
+      border-color: var(--green-primary);
+    }
+    .modal-error {
+      font-size: 0.78rem;
+      color: var(--text-red);
+      background: var(--danger-bg);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #142217;
+      color: #ffffff;
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      z-index: 1100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive untuk HP */
+    @media (max-width: 480px) {
+      .titik-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 10px 12px;
+      }
+      .titik-label {
+        width: 100%;
+        font-size: 0.85rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Pembagian Tugas Kapur Epifani</h1>
-        <div class="subtitle" id="modeText">Mode Lihat — Masuk admin untuk geser & simpan nama</div>
-      </div>
-      <div class="actions">
-        <button id="btnLogin" onclick="openLogin()">Login Admin</button>
-        <button id="btnSave" class="success" style="display:none;" onclick="simpanData()">Simpan Perubahan</button>
-        <button id="btnLogout" class="danger" style="display:none;" onclick="logout()">Keluar</button>
+  <div class="app-container">
+    <header class="page-header">
+      <h1>Jadwal Tugas Pembagian Kapur</h1>
+      <p class="header-subtitle">Sabtu, 2 Januari & Minggu, 3 Januari 2027</p>
+
+      <div id="adminBanner" class="admin-banner hidden">
+        <span>Mode Admin Aktif — Geser nama atau klik ✎ untuk edit</span>
+        <div class="admin-banner-actions">
+          <button type="button" id="btnSave" class="btn-success" onclick="simpanData()">Simpan</button>
+          <button type="button" class="btn-logout" onclick="logoutAdmin()">Keluar</button>
+        </div>
       </div>
     </header>
 
     <div class="info-box">
-      <strong>Catatan Teknis:</strong> Kapur ditempatkan di <strong>kardus</strong>, nanti dibagikan dengan <strong>ditaruh di atas kursi saja</strong>. Setiap titik idealnya diisi 2 orang.
+      <strong>Catatan Teknis:</strong> Kapur ditempatkan di <strong>kardus</strong>, dibagikan dengan <strong>ditaruh di atas kursi saja</strong>. Tiap titik idealnya 2 orang.
     </div>
 
-    <div id="status">Memuat data...</div>
-    <div class="tabs" id="tabs"></div>
-    <div class="session-note" id="sessionNote"></div>
-
-    <div class="add-bar" id="addBar">
-      <input type="text" id="inputNama" placeholder="Tambah nama petugas..." />
-      <select id="selectTitik"></select>
-      <button onclick="tambahNama()">+ Tambah Nama</button>
-    </div>
-
-    <div class="board" id="board"></div>
-  </div>
-
-  <!-- Modal Login -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal">
-      <h2>Password Admin</h2>
-      <input type="password" id="passwordInput" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') submitLogin()" />
-      <div class="modal-actions">
-        <button class="secondary" onclick="closeLogin()">Batal</button>
-        <button onclick="submitLogin()">Masuk</button>
+    <section class="filter-card">
+      <div class="filter-row">
+        <div class="filter-group filter-select-wrap">
+          <label for="selectSesi">Pilih Jam Misa</label>
+          <select id="selectSesi" onchange="gantiSesi()"></select>
+        </div>
+        <div class="filter-group">
+          <label style="visibility: hidden;">Aksi</label>
+          <button type="button" class="btn-secondary" onclick="loadData()">Muat Ulang</button>
+        </div>
       </div>
+
+      <div class="add-bar" id="addBar">
+        <input type="text" id="inputNamaBaru" placeholder="Tambah nama petugas..." />
+        <select id="selectTitikBaru"></select>
+        <button type="button" class="btn-primary" onclick="tambahNama()">+ Tambah</button>
+      </div>
+    </section>
+
+    <div class="session-note" id="sessionNote"></div>
+    <div id="status"></div>
+
+    <main id="scheduleContainer">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <p>Mengambil jadwal dari server...</p>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Pembagian Kapur Epifani 2027</p>
+      <button type="button" id="btnOpenAdminModal" class="btn-admin-link" onclick="openLoginModal()">Kelola Jadwal</button>
+    </footer>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div id="modalLogin" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Masuk Mode Admin</h2>
+      <p class="modal-desc">Masukkan password untuk mengubah nama atau menggeser posisi petugas.</p>
+      <form onsubmit="submitLogin(event)">
+        <input type="password" id="inputPassword" placeholder="Masukkan password..." required autocomplete="current-password" />
+        <p id="loginError" class="modal-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeLoginModal()">Batal</button>
+          <button type="submit" class="btn-primary">Masuk</button>
+        </div>
+      </form>
     </div>
   </div>
+
+  <!-- Modal Edit Nama -->
+  <div id="modalEdit" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Ubah Nama Petugas</h2>
+      <p id="editContext" class="modal-desc"></p>
+      <form onsubmit="submitEditNama(event)">
+        <input type="text" id="inputEditNama" placeholder="Nama petugas..." required maxlength="80" />
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeEditModal()">Batal</button>
+          <button type="submit" class="btn-primary">Terapkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    // GANTI dengan URL Web App GAS Anda
     const GAS_URL = "https://script.google.com/macros/s/AKfycbz-KZAg_LAp_pzARdqCW1Ev0_y4AJXrC51jKWiHtT3cYePV02xJejNF_kx_UZd1pLBINg/exec";
 
-    let adminPassword = "";
-    let isAdmin = false;
     let boardData = {};
     let activeSesi = "";
+    let isAdmin = false;
+    let adminPassword = "";
     let sortableInstances = [];
+    let editTarget = { titik: "", index: -1 };
 
     function setStatus(msg, isError = false) {
       const el = document.getElementById("status");
       el.textContent = msg;
-      el.style.color = isError ? "#ef4444" : "#38bdf8";
+      el.style.color = isError ? "#b91c1c" : "#1b5327";
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
     async function loadData() {
-      setStatus("Memuat jadwal...");
+      const container = document.getElementById("scheduleContainer");
+      container.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Memuat jadwal...</p></div>`;
+      setStatus("");
+
       try {
         const res = await fetch(GAS_URL);
         const json = await res.json();
-        if (json.status === "ok") {
-          boardData = json.data || {};
-          const keys = Object.keys(boardData);
-          if (!activeSesi || !boardData[activeSesi]) {
-            activeSesi = keys[0] || "";
-          }
-          renderTabs();
-          renderBoard();
-          setStatus("");
-        } else {
-          setStatus("Gagal memuat data: " + json.message, true);
+        if (json.status !== "ok") throw new Error(json.message || "Gagal memuat data");
+
+        boardData = json.data || {};
+        const sesiKeys = Object.keys(boardData);
+        if (!activeSesi || !boardData[activeSesi]) {
+          activeSesi = sesiKeys[0] || "";
         }
+        renderDropdownSesi();
+        renderBoard();
       } catch (err) {
-        setStatus("Tidak dapat terhubung ke server GAS.", true);
+        container.innerHTML = `<div class="loading-box"><p>Gagal terhubung ke server: ${escapeHtml(err.message)}</p></div>`;
       }
     }
 
-    function renderTabs() {
-      const tabs = document.getElementById("tabs");
-      tabs.innerHTML = "";
-      Object.keys(boardData).forEach(sesi => {
-        const btn = document.createElement("button");
-        btn.className = "tab-btn" + (sesi === activeSesi ? " active" : "");
-        btn.textContent = sesi;
-        btn.onclick = () => {
-          if (isAdmin) syncActiveSessionFromDOM();
-          activeSesi = sesi;
-          renderTabs();
-          renderBoard();
-        };
-        tabs.appendChild(btn);
-      });
+    function renderDropdownSesi() {
+      const sel = document.getElementById("selectSesi");
+      sel.innerHTML = Object.keys(boardData).map(sesi =>
+        `<option value="${escapeHtml(sesi)}" ${sesi === activeSesi ? "selected" : ""}>${escapeHtml(sesi)}</option>`
+      ).join("");
+    }
+
+    function gantiSesi() {
+      if (isAdmin) syncActiveSessionFromDOM();
+      activeSesi = document.getElementById("selectSesi").value;
+      renderBoard();
     }
 
     function renderBoard() {
-      const board = document.getElementById("board");
-      const selectTitik = document.getElementById("selectTitik");
+      const container = document.getElementById("scheduleContainer");
       const noteEl = document.getElementById("sessionNote");
+      const selectTitikBaru = document.getElementById("selectTitikBaru");
 
-      board.innerHTML = "";
-      selectTitik.innerHTML = "";
       sortableInstances.forEach(s => s.destroy());
       sortableInstances = [];
 
-      if (!activeSesi || !boardData[activeSesi]) return;
+      if (!activeSesi || !boardData[activeSesi]) {
+        container.innerHTML = `<div class="loading-box"><p>Belum ada data jadwal.</p></div>`;
+        noteEl.style.display = "none";
+        return;
+      }
 
       if (activeSesi.includes("06.00")) {
         noteEl.style.display = "block";
@@ -365,101 +649,131 @@
       }
 
       const titikMap = boardData[activeSesi];
+      selectTitikBaru.innerHTML = Object.keys(titikMap).map(titik =>
+        `<option value="${escapeHtml(titik)}">${escapeHtml(titik)}</option>`
+      ).join("");
+
+      let rowsHtml = "";
       Object.keys(titikMap).forEach(titik => {
-        const opt = document.createElement("option");
-        opt.value = titik;
-        opt.textContent = titik;
-        selectTitik.appendChild(opt);
-
-        const col = document.createElement("div");
-        const isClosed = titik.toLowerCase().includes("tutup");
-        col.className = "column" + (isClosed ? " closed" : "");
-        col.dataset.titik = titik;
-
         const listNama = titikMap[titik] || [];
-        col.innerHTML = `
-          <div class="column-header">
-            <span>${escapeHtml(titik)}</span>
-            <span class="count">${listNama.length}</span>
-          </div>
-          <div class="dropzone" data-titik="${escapeHtml(titik)}"></div>
-        `;
+        const isClosed = titik.toLowerCase().includes("tutup");
 
-        const dz = col.querySelector(".dropzone");
-        listNama.forEach(nama => {
-          const item = document.createElement("div");
-          item.className = "item" + (isAdmin ? " draggable" : "");
-          item.dataset.nama = nama;
-          item.innerHTML = `
-            <span>${escapeHtml(nama)}</span>
-            ${isAdmin ? `<button class="del-btn" title="Hapus" onclick="hapusNama('${escapeAttr(titik)}','${escapeAttr(nama)}')">✕</button>` : ""}
+        let chipsHtml = "";
+        listNama.forEach((nama, idx) => {
+          const adminBtns = isAdmin
+            ? `<button type="button" class="btn-chip-icon" title="Edit nama" onclick="openEditModal('${escapeAttr(titik)}', ${idx})">✎</button>
+               <button type="button" class="btn-chip-del" title="Hapus" onclick="hapusNama('${escapeAttr(titik)}', ${idx})">✕</button>`
+            : "";
+
+          chipsHtml += `
+            <span class="petugas-chip ${isAdmin ? "draggable" : ""}" data-nama="${escapeHtml(nama)}">
+              <span>${escapeHtml(nama)}</span>
+              ${adminBtns}
+            </span>
           `;
-          dz.appendChild(item);
         });
 
-        board.appendChild(col);
+        rowsHtml += `
+          <div class="titik-row ${isClosed ? "closed" : ""}">
+            <div class="titik-label">${escapeHtml(titik)}</div>
+            <div class="names-list" data-titik="${escapeHtml(titik)}">${chipsHtml}</div>
+          </div>
+        `;
+      });
 
-        if (isAdmin) {
+      container.innerHTML = `
+        <section class="sesi-section">
+          <div class="sesi-header">
+            <h2>${escapeHtml(activeSesi)}</h2>
+          </div>
+          <div class="rows-container">${rowsHtml}</div>
+        </section>
+      `;
+
+      if (isAdmin) {
+        container.querySelectorAll(".names-list").forEach(dz => {
           const sortable = new Sortable(dz, {
-            group: "sesi-aktif",
+            group: "kapur-sesi",
             animation: 150,
             ghostClass: "ghost",
+            filter: "button",
             onEnd: () => {
               syncActiveSessionFromDOM();
-              updateCounts();
-              setStatus("Urutan berubah. Klik 'Simpan Perubahan' untuk menyimpan.");
+              renderBoard();
+              setStatus("Perubahan belum disimpan. Klik tombol Simpan.");
             }
           });
           sortableInstances.push(sortable);
-        }
-      });
+        });
+      }
     }
 
     function syncActiveSessionFromDOM() {
       if (!activeSesi) return;
       const updated = {};
-      document.querySelectorAll(".dropzone").forEach(dz => {
+      document.querySelectorAll(".names-list").forEach(dz => {
         const titik = dz.dataset.titik;
         const names = [];
-        dz.querySelectorAll(".item").forEach(item => {
-          names.push(item.dataset.nama);
+        dz.querySelectorAll(".petugas-chip").forEach(chip => {
+          names.push(chip.dataset.nama);
         });
         updated[titik] = names;
       });
       boardData[activeSesi] = updated;
     }
 
-    function updateCounts() {
-      document.querySelectorAll(".column").forEach(col => {
-        col.querySelector(".count").textContent = col.querySelectorAll(".item").length;
-      });
-    }
-
     function tambahNama() {
-      const input = document.getElementById("inputNama");
-      const titik = document.getElementById("selectTitik").value;
+      const input = document.getElementById("inputNamaBaru");
+      const titik = document.getElementById("selectTitikBaru").value;
       const nama = input.value.trim();
       if (!nama || !titik || !activeSesi) return;
+
       syncActiveSessionFromDOM();
       boardData[activeSesi][titik].push(nama);
       input.value = "";
       renderBoard();
-      setStatus("Nama ditambahkan. Klik 'Simpan Perubahan'.");
+      setStatus("Nama ditambahkan. Jangan lupa klik Simpan.");
     }
 
-    function hapusNama(titik, nama) {
-      if (!confirm(`Hapus "${nama}" dari ${titik}?`)) return;
+    function hapusNama(titik, index) {
       syncActiveSessionFromDOM();
-      boardData[activeSesi][titik] = (boardData[activeSesi][titik] || []).filter(n => n !== nama);
+      const target = boardData[activeSesi][titik][index];
+      if (!confirm(`Hapus "${target}" dari ${titik}?`)) return;
+      boardData[activeSesi][titik].splice(index, 1);
       renderBoard();
-      setStatus("Nama dihapus. Klik 'Simpan Perubahan'.");
+      setStatus("Nama dihapus. Jangan lupa klik Simpan.");
+    }
+
+    function openEditModal(titik, index) {
+      syncActiveSessionFromDOM();
+      editTarget = { titik, index };
+      document.getElementById("editContext").textContent = `${activeSesi} • ${titik}`;
+      document.getElementById("inputEditNama").value = boardData[activeSesi][titik][index] || "";
+      document.getElementById("modalEdit").classList.remove("hidden");
+      const inp = document.getElementById("inputEditNama");
+      inp.focus();
+      inp.select();
+    }
+
+    function closeEditModal() {
+      document.getElementById("modalEdit").classList.add("hidden");
+    }
+
+    function submitEditNama(e) {
+      e.preventDefault();
+      const newName = document.getElementById("inputEditNama").value.trim();
+      if (!newName) return;
+      boardData[activeSesi][editTarget.titik][editTarget.index] = newName;
+      closeEditModal();
+      renderBoard();
+      setStatus("Nama diubah. Jangan lupa klik Simpan.");
     }
 
     async function simpanData() {
       syncActiveSessionFromDOM();
       const btn = document.getElementById("btnSave");
       btn.disabled = true;
-      setStatus("Menyimpan ke Google Sheets...");
+      btn.textContent = "Menyimpan...";
 
       try {
         const res = await fetch(GAS_URL, {
@@ -470,53 +784,59 @@
           })
         });
         const json = await res.json();
-        setStatus(json.status === "ok" ? "✅ " + json.message : "❌ " + json.message, json.status !== "ok");
+        if (json.status === "ok") {
+          setStatus("");
+          showToast("✅ " + json.message);
+        } else {
+          setStatus(json.message, true);
+          showToast("❌ " + json.message);
+        }
       } catch (err) {
-        setStatus("❌ Gagal menyimpan: " + err.message, true);
+        setStatus("Gagal menyimpan: " + err.message, true);
       } finally {
         btn.disabled = false;
+        btn.textContent = "Simpan";
       }
     }
 
-    function openLogin() {
-      document.getElementById("loginModal").style.display = "flex";
-      document.getElementById("passwordInput").focus();
+    function openLoginModal() {
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("inputPassword").value = "";
+      document.getElementById("modalLogin").classList.remove("hidden");
+      document.getElementById("inputPassword").focus();
     }
 
-    function closeLogin() {
-      document.getElementById("loginModal").style.display = "none";
-      document.getElementById("passwordInput").value = "";
+    function closeLoginModal() {
+      document.getElementById("modalLogin").classList.add("hidden");
     }
 
-    function submitLogin() {
-      const pwd = document.getElementById("passwordInput").value;
+    function submitLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById("inputPassword").value;
       if (pwd !== "gantiganti") {
-        alert("Password salah!");
+        const err = document.getElementById("loginError");
+        err.textContent = "Password salah!";
+        err.classList.remove("hidden");
         return;
       }
-      adminPassword = pwd;
       isAdmin = true;
-      closeLogin();
-      toggleAdminUI(true);
+      adminPassword = pwd;
+      closeLoginModal();
+      document.getElementById("adminBanner").classList.remove("hidden");
+      document.getElementById("btnOpenAdminModal").classList.add("hidden");
+      document.getElementById("addBar").style.display = "flex";
       renderBoard();
-      setStatus("Mode Admin aktif — silakan drag & drop nama lalu klik Simpan Perubahan.");
+      showToast("Mode Admin aktif.");
     }
 
-    function logout() {
-      adminPassword = "";
+    function logoutAdmin() {
       isAdmin = false;
-      toggleAdminUI(false);
+      adminPassword = "";
+      document.getElementById("adminBanner").classList.add("hidden");
+      document.getElementById("btnOpenAdminModal").classList.remove("hidden");
+      document.getElementById("addBar").style.display = "none";
+      setStatus("");
       loadData();
-    }
-
-    function toggleAdminUI(active) {
-      document.getElementById("btnLogin").style.display = active ? "none" : "inline-block";
-      document.getElementById("btnSave").style.display = active ? "inline-block" : "none";
-      document.getElementById("btnLogout").style.display = active ? "inline-block" : "none";
-      document.getElementById("addBar").style.display = active ? "flex" : "none";
-      document.getElementById("modeText").textContent = active
-        ? "Mode Admin — Drag & drop nama antar titik, lalu klik Simpan Perubahan"
-        : "Mode Lihat — Masuk admin untuk geser & simpan nama";
     }
 
     function escapeHtml(str) {
@@ -524,11 +844,12 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'");
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
     loadData();
