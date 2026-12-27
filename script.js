@@ -1,11 +1,11 @@
 const GAS_URL = "https://script.google.com/macros/s/AKfycbz-KZAg_LAp_pzARdqCW1Ev0_y4AJXrC51jKWiHtT3cYePV02xJejNF_kx_UZd1pLBINg/exec";
 
 let boardData = {};
-let activeSesi = "";
+let activeSesi = ""; // "" artinya Semua Jam Misa
 let isAdmin = false;
 let adminPassword = "";
 let sortableInstances = [];
-let editTarget = { titik: "", index: -1 };
+let editTarget = { sesi: "", titik: "", index: -1 };
 
 function setStatus(msg, isError = false) {
   const el = document.getElementById("status");
@@ -33,9 +33,8 @@ async function loadData() {
     if (json.status !== "ok") throw new Error(json.message || "Gagal memuat data");
 
     boardData = json.data || {};
-    const sesiKeys = Object.keys(boardData);
-    if (!activeSesi || !boardData[activeSesi]) {
-      activeSesi = sesiKeys[0] || "";
+    if (activeSesi && !boardData[activeSesi]) {
+      activeSesi = "";
     }
     renderDropdownSesi();
     renderBoard();
@@ -46,13 +45,14 @@ async function loadData() {
 
 function renderDropdownSesi() {
   const sel = document.getElementById("selectSesi");
-  sel.innerHTML = Object.keys(boardData).map(sesi =>
+  const options = Object.keys(boardData).map(sesi =>
     `<option value="${escapeHtml(sesi)}" ${sesi === activeSesi ? "selected" : ""}>${escapeHtml(sesi)}</option>`
   ).join("");
+  sel.innerHTML = `<option value="" ${activeSesi === "" ? "selected" : ""}>Semua Jam Misa</option>` + options;
 }
 
 function gantiSesi() {
-  if (isAdmin) syncActiveSessionFromDOM();
+  if (isAdmin) syncAllVisibleFromDOM();
   activeSesi = document.getElementById("selectSesi").value;
   renderBoard();
 }
@@ -65,120 +65,148 @@ function renderBoard() {
   sortableInstances.forEach(s => s.destroy());
   sortableInstances = [];
 
-  if (!activeSesi || !boardData[activeSesi]) {
+  const allKeys = Object.keys(boardData);
+  if (allKeys.length === 0) {
     container.innerHTML = `<div class="loading-box"><p>Belum ada data jadwal.</p></div>`;
     noteEl.style.display = "none";
     return;
   }
 
-  if (activeSesi.includes("06.00")) {
+  // Tentukan sesi mana saja yang ditampilkan
+  const sesiToShow = activeSesi ? [activeSesi] : allKeys;
+
+  // Tampilkan catatan jika sesi 06.00 ikut tampil
+  const has06 = sesiToShow.some(s => s.includes("06.00"));
+  if (has06) {
     noteEl.style.display = "block";
     noteEl.textContent = "Perhatian: Untuk Misa pukul 06.00, Grha Pemuda tidak dibuka, jadi petugas bisa membantu di titik lainnya.";
   } else {
     noteEl.style.display = "none";
   }
 
-  const titikMap = boardData[activeSesi];
-  selectTitikBaru.innerHTML = Object.keys(titikMap).map(titik =>
+  // Isi dropdown titik untuk tambah nama (ambil dari sesi yang dipilih / sesi pertama)
+  const refSesi = activeSesi || allKeys[0];
+  selectTitikBaru.innerHTML = Object.keys(boardData[refSesi]).map(titik =>
     `<option value="${escapeHtml(titik)}">${escapeHtml(titik)}</option>`
   ).join("");
 
-  let rowsHtml = "";
-  Object.keys(titikMap).forEach(titik => {
-    const listNama = titikMap[titik] || [];
-    const isClosed = titik.toLowerCase().includes("tutup");
+  let html = "";
+  sesiToShow.forEach(sesi => {
+    const titikMap = boardData[sesi];
+    let rowsHtml = "";
 
-    let chipsHtml = "";
-    listNama.forEach((nama, idx) => {
-      const adminBtns = isAdmin
-        ? `<button type="button" class="btn-chip-icon" title="Edit nama" onclick="openEditModal('${escapeAttr(titik)}', ${idx})">✎</button>
-           <button type="button" class="btn-chip-del" title="Hapus" onclick="hapusNama('${escapeAttr(titik)}', ${idx})">✕</button>`
-        : "";
+    Object.keys(titikMap).forEach(titik => {
+      const listNama = titikMap[titik] || [];
+      const isClosed = titik.toLowerCase().includes("tutup");
 
-      chipsHtml += `
-        <span class="petugas-chip ${isAdmin ? "draggable" : ""}" data-nama="${escapeHtml(nama)}">
-          <span>${escapeHtml(nama)}</span>
-          ${adminBtns}
-        </span>
+      let chipsHtml = "";
+      listNama.forEach((nama, idx) => {
+        const adminBtns = isAdmin
+          ? `<button type="button" class="btn-chip-icon" title="Edit nama" onclick="openEditModal('${escapeAttr(sesi)}', '${escapeAttr(titik)}', ${idx})">✎</button>
+             <button type="button" class="btn-chip-del" title="Hapus" onclick="hapusNama('${escapeAttr(sesi)}', '${escapeAttr(titik)}', ${idx})">✕</button>`
+          : "";
+
+        chipsHtml += `
+          <span class="petugas-chip ${isAdmin ? "draggable" : ""}" data-nama="${escapeHtml(nama)}">
+            <span>${escapeHtml(nama)}</span>
+            ${adminBtns}
+          </span>
+        `;
+      });
+
+      rowsHtml += `
+        <div class="titik-row ${isClosed ? "closed" : ""}">
+          <div class="titik-label">${escapeHtml(titik)}</div>
+          <div class="names-list" data-sesi="${escapeHtml(sesi)}" data-titik="${escapeHtml(titik)}">${chipsHtml}</div>
+        </div>
       `;
     });
 
-    rowsHtml += `
-      <div class="titik-row ${isClosed ? "closed" : ""}">
-        <div class="titik-label">${escapeHtml(titik)}</div>
-        <div class="names-list" data-titik="${escapeHtml(titik)}">${chipsHtml}</div>
-      </div>
+    html += `
+      <section class="sesi-section" data-sesi="${escapeHtml(sesi)}">
+        <div class="sesi-header">
+          <h2>${escapeHtml(sesi)}</h2>
+        </div>
+        <div class="rows-container">${rowsHtml}</div>
+      </section>
     `;
   });
 
-  container.innerHTML = `
-    <section class="sesi-section">
-      <div class="sesi-header">
-        <h2>${escapeHtml(activeSesi)}</h2>
-      </div>
-      <div class="rows-container">${rowsHtml}</div>
-    </section>
-  `;
+  container.innerHTML = html;
 
+  // Aktifkan drag & drop per sesi agar tidak salah pindah antar jam Misa
   if (isAdmin) {
-    container.querySelectorAll(".names-list").forEach(dz => {
-      const sortable = new Sortable(dz, {
-        group: "kapur-sesi",
-        animation: 150,
-        ghostClass: "ghost",
-        filter: "button",
-        onEnd: () => {
-          syncActiveSessionFromDOM();
-          renderBoard();
-          setStatus("Perubahan belum disimpan. Klik tombol Simpan.");
-        }
+    sesiToShow.forEach((sesi, sesiIdx) => {
+      const section = container.querySelector(`.sesi-section[data-sesi="${CSS.escape(sesi)}"]`);
+      if (!section) return;
+      section.querySelectorAll(".names-list").forEach(dz => {
+        const sortable = new Sortable(dz, {
+          group: `kapur-sesi-${sesiIdx}`,
+          animation: 150,
+          ghostClass: "ghost",
+          filter: "button",
+          onEnd: () => {
+            syncAllVisibleFromDOM();
+            renderBoard();
+            setStatus("Perubahan belum disimpan. Klik tombol Simpan.");
+          }
+        });
+        sortableInstances.push(sortable);
       });
-      sortableInstances.push(sortable);
     });
   }
 }
 
-function syncActiveSessionFromDOM() {
-  if (!activeSesi) return;
-  const updated = {};
-  document.querySelectorAll(".names-list").forEach(dz => {
-    const titik = dz.dataset.titik;
-    const names = [];
-    dz.querySelectorAll(".petugas-chip").forEach(chip => {
-      names.push(chip.dataset.nama);
+function syncAllVisibleFromDOM() {
+  document.querySelectorAll(".sesi-section").forEach(section => {
+    const sesi = section.dataset.sesi;
+    if (!sesi || !boardData[sesi]) return;
+    const updated = {};
+    section.querySelectorAll(".names-list").forEach(dz => {
+      const titik = dz.dataset.titik;
+      const names = [];
+      dz.querySelectorAll(".petugas-chip").forEach(chip => {
+        names.push(chip.dataset.nama);
+      });
+      updated[titik] = names;
     });
-    updated[titik] = names;
+    boardData[sesi] = updated;
   });
-  boardData[activeSesi] = updated;
 }
 
 function tambahNama() {
   const input = document.getElementById("inputNamaBaru");
   const titik = document.getElementById("selectTitikBaru").value;
   const nama = input.value.trim();
-  if (!nama || !titik || !activeSesi) return;
+  const targetSesi = activeSesi || Object.keys(boardData)[0];
+  if (!nama || !titik || !targetSesi) return;
 
-  syncActiveSessionFromDOM();
-  boardData[activeSesi][titik].push(nama);
+  if (!activeSesi) {
+    alert("Pilih salah satu Jam Misa terlebih dahulu di dropdown atas untuk menambah nama.");
+    return;
+  }
+
+  syncAllVisibleFromDOM();
+  boardData[targetSesi][titik].push(nama);
   input.value = "";
   renderBoard();
   setStatus("Nama ditambahkan. Jangan lupa klik Simpan.");
 }
 
-function hapusNama(titik, index) {
-  syncActiveSessionFromDOM();
-  const target = boardData[activeSesi][titik][index];
-  if (!confirm(`Hapus "${target}" dari ${titik}?`)) return;
-  boardData[activeSesi][titik].splice(index, 1);
+function hapusNama(sesi, titik, index) {
+  syncAllVisibleFromDOM();
+  const target = boardData[sesi][titik][index];
+  if (!confirm(`Hapus "${target}" dari ${titik} (${sesi})?`)) return;
+  boardData[sesi][titik].splice(index, 1);
   renderBoard();
   setStatus("Nama dihapus. Jangan lupa klik Simpan.");
 }
 
-function openEditModal(titik, index) {
-  syncActiveSessionFromDOM();
-  editTarget = { titik, index };
-  document.getElementById("editContext").textContent = `${activeSesi} • ${titik}`;
-  document.getElementById("inputEditNama").value = boardData[activeSesi][titik][index] || "";
+function openEditModal(sesi, titik, index) {
+  syncAllVisibleFromDOM();
+  editTarget = { sesi, titik, index };
+  document.getElementById("editContext").textContent = `${sesi} • ${titik}`;
+  document.getElementById("inputEditNama").value = boardData[sesi][titik][index] || "";
   document.getElementById("modalEdit").classList.remove("hidden");
   const inp = document.getElementById("inputEditNama");
   inp.focus();
@@ -193,14 +221,14 @@ function submitEditNama(e) {
   e.preventDefault();
   const newName = document.getElementById("inputEditNama").value.trim();
   if (!newName) return;
-  boardData[activeSesi][editTarget.titik][editTarget.index] = newName;
+  boardData[editTarget.sesi][editTarget.titik][editTarget.index] = newName;
   closeEditModal();
   renderBoard();
   setStatus("Nama diubah. Jangan lupa klik Simpan.");
 }
 
 async function simpanData() {
-  syncActiveSessionFromDOM();
+  syncAllVisibleFromDOM();
   const btn = document.getElementById("btnSave");
   btn.disabled = true;
   btn.textContent = "Menyimpan...";
