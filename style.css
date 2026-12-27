@@ -433,3 +433,76 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
 .hidden { display: none !important; }
+/* =========================================================
+   GAYA KHUSUS EXPORT GAMBAR (MEMANJANG KE BAWAH)
+   ========================================================= */
+.export-offscreen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 680px;
+  z-index: -9999;
+  visibility: hidden;
+  pointer-events: none;
+  background: #ffffff;
+  padding: 28px 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.export-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.export-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1b5327;
+  margin: 0 0 6px;
+}
+
+.export-header p {
+  font-size: 18px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.export-session-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border: 2px solid #000000;
+  background: #ffffff;
+}
+
+.export-session-table:last-child {
+  margin-bottom: 0;
+}
+
+.export-session-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1b5327;
+  border-bottom: 2px solid #000000;
+  background: #ffffff;
+}
+
+.export-session-table td {
+  border: 1px solid #000000;
+  padding: 8px 12px;
+  font-size: 17px;
+  color: #111827;
+  vertical-align: middle;
+}
+
+.export-session-table td.exp-titik {
+  width: 46%;
+  font-weight: 700;
+}
+
+.export-session-table td.exp-nama {
+  width: 54%;
+  font-weight: 400;
+}

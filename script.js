@@ -311,3 +311,132 @@ function escapeAttr(str) {
 }
 
 loadData();
+
+async function exportJadwalAsImage() {
+  const allKeys = Object.keys(boardData);
+  if (allKeys.length === 0) {
+    showToast("Tidak ada data jadwal untuk di-export.");
+    return;
+  }
+
+  if (typeof html2canvas === "undefined") {
+    showToast("Pustaka export gambar belum termuat. Periksa koneksi internet.");
+    return;
+  }
+
+  // Pastikan perubahan drag & drop/edit terbaru ikut masuk
+  syncAllVisibleFromDOM();
+
+  const btn = document.getElementById("btnExportImage");
+  const wrapper = document.getElementById("exportRenderWrapper");
+  btn.disabled = true;
+  const originalText = btn.textContent;
+  btn.textContent = "Membuat...";
+
+  try {
+    // Export sesuai filter yang sedang tampil (jika "Semua Jam Misa", maka semua sesi memanjang ke bawah)
+    const sesiToExport = activeSesi ? [activeSesi] : allKeys;
+
+    let tablesHtml = "";
+    sesiToExport.forEach(sesi => {
+      const titikMap = boardData[sesi] || {};
+      let rowsHtml = "";
+
+      Object.keys(titikMap).forEach(titik => {
+        const listNama = titikMap[titik] || [];
+        const namaText = listNama.length > 0 ? listNama.join(", ") : "-";
+        rowsHtml += `
+          <tr>
+            <td class="exp-titik">${escapeHtml(titik)}</td>
+            <td class="exp-nama">${escapeHtml(namaText)}</td>
+          </tr>
+        `;
+      });
+
+      tablesHtml += `
+        <table class="export-session-table">
+          <thead>
+            <tr><th colspan="2">${escapeHtml(sesi)}</th></tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    });
+
+    wrapper.innerHTML = `
+      <div class="export-header">
+        <h1>Jadwal Tugas Pembagian Kapur</h1>
+        <p>Sabtu, 2 Januari &amp; Minggu, 3 Januari 2027</p>
+      </div>
+      ${tablesHtml}
+    `;
+
+    wrapper.style.visibility = "visible";
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 60)));
+
+    const fullWidth = wrapper.offsetWidth;
+    const fullHeight = wrapper.offsetHeight;
+
+    const canvas = await html2canvas(wrapper, {
+      backgroundColor: "#ffffff",
+      scale: 2,
+      useCORS: true,
+      logging: false,
+      x: 0,
+      y: 0,
+      width: fullWidth,
+      height: fullHeight,
+      windowWidth: fullWidth + 40,
+      windowHeight: fullHeight + 40,
+      scrollX: 0,
+      scrollY: 0,
+      onclone: (clonedDoc) => {
+        const clonedWrapper = clonedDoc.getElementById("exportRenderWrapper");
+        clonedDoc.body.innerHTML = "";
+        clonedDoc.body.style.margin = "0";
+        clonedDoc.body.style.padding = "0";
+        clonedDoc.body.style.background = "#ffffff";
+        clonedDoc.body.style.width = fullWidth + "px";
+        clonedDoc.body.style.height = fullHeight + "px";
+
+        clonedWrapper.style.position = "static";
+        clonedWrapper.style.visibility = "visible";
+        clonedWrapper.style.zIndex = "1";
+        clonedWrapper.style.margin = "0";
+        clonedDoc.body.appendChild(clonedWrapper);
+      }
+    });
+
+    wrapper.style.visibility = "hidden";
+
+    const filename = activeSesi
+      ? `Jadwal_Kapur_${activeSesi.replace(/[^a-zA-Z0-9]+/g, "_")}.png`
+      : "Jadwal_Kapur_Epifani_2027.png";
+
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        showToast("Gagal mengonversi gambar.");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+      wrapper.innerHTML = "";
+      showToast("Gambar jadwal berhasil diunduh.");
+    }, "image/png");
+  } catch (err) {
+    wrapper.style.visibility = "hidden";
+    showToast("Gagal membuat gambar: " + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}

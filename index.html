@@ -17,6 +17,7 @@
 
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
   <div class="app-container">
@@ -27,6 +28,7 @@
       <div id="adminBanner" class="admin-banner hidden">
         <span>Mode Admin Aktif — Geser nama atau klik ✎ untuk edit</span>
         <div class="admin-banner-actions">
+		  <button type="button" id="btnExportImage" class="btn-secondary" onclick="exportJadwalAsImage()">Export Gambar</button>
           <button type="button" id="btnSave" class="btn-success" onclick="simpanData()">Simpan</button>
           <button type="button" class="btn-logout" onclick="logoutAdmin()">Keluar</button>
         </div>
@@ -98,7 +100,7 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-
+  <div id="exportRenderWrapper" class="export-offscreen" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
