@@ -440,3 +440,76 @@ async function exportJadwalAsImage() {
     btn.textContent = originalText;
   }
 }
+async function shareKeWhatsApp() {
+  const allKeys = Object.keys(boardData);
+  if (allKeys.length === 0) {
+    showToast("Tidak ada data jadwal untuk dibagikan.");
+    return;
+  }
+
+  // Pastikan perubahan terbaru dari drag & drop / edit sudah tersimpan di boardData
+  syncAllVisibleFromDOM();
+
+  const sesiToShare = activeSesi ? [activeSesi] : allKeys;
+
+  // Kelompokkan berdasarkan Hari/Tanggal (bagian sebelum "•")
+  const groupedByDate = new Map();
+  sesiToShare.forEach(sesi => {
+    const parts = sesi.split("•").map(s => s.trim());
+    let tanggal = parts[0] || sesi;
+    const jam = parts[1] || "";
+
+    // Ubah singkatan "Jan" menjadi "Januari" agar sesuai format
+    tanggal = tanggal.replace(/\bJan\b/g, "Januari");
+
+    if (!groupedByDate.has(tanggal)) {
+      groupedByDate.set(tanggal, []);
+    }
+
+    // Gabungkan semua nama dari seluruh titik di sesi tersebut
+    const titikMap = boardData[sesi] || {};
+    const allNames = [];
+    Object.keys(titikMap).forEach(titik => {
+      const list = titikMap[titik] || [];
+      list.forEach(nama => {
+        const clean = String(nama).trim();
+        if (clean) allNames.push(clean);
+      });
+    });
+
+    groupedByDate.get(tanggal).push({ jam, names: allNames });
+  });
+
+  // Susun teks WhatsApp
+  const lines = ["Jadwal tugas Pembagian Kapur Epifani", ""];
+
+  groupedByDate.forEach((sessions, tanggal) => {
+    lines.push(tanggal);
+    sessions.forEach(s => {
+      if (s.jam) {
+        lines.push(`Misa jam ${s.jam}`);
+      }
+      s.names.forEach((nama, idx) => {
+        lines.push(`${idx + 1}.  ${nama}`);
+      });
+      lines.push("");
+    });
+    lines.push("");
+  });
+
+  const text = lines.join("\n").trim();
+
+  // Salin ke clipboard sebagai cadangan
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    }
+  } catch (_) {
+    // Abaikan jika browser memblokir clipboard otomatis
+  }
+
+  // Buka WhatsApp dengan teks siap kirim
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
+  showToast("Teks disalin & membuka WhatsApp...");
+}
